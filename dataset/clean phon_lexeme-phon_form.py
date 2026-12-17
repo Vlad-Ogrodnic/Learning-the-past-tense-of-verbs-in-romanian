@@ -1,8 +1,8 @@
 import csv
 
-input_file = 'lexeme:phon_form.csv'
-input_file2 = 'lexeme:phon_lexeme.csv'
-output_file = 'phon_lexeme:phon_form.csv'
+input_file = 'lexeme-phon_form.csv'
+input_file2 = 'lexeme-phon_lexeme.csv'
+output_file = 'phon_lexeme-phon_form.csv'
 
 with open(input_file, mode='r', encoding='utf-8') as infile, \
      open(input_file2, mode='r', encoding='utf-8') as infile2, \
