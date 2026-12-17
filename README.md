@@ -14,3 +14,7 @@ the tense forms are written phonetically (but root is written as-is)
 
 # report
 Here is what i started to write on the report. Most of the text is still from the template but i added a "papers we read" section
+
+https://www.overleaf.com/project/6b231b805f850f8dffb5fffa/share#9ba362993039fa1d28434b4846b90000e4a8949532944ed6
+
+you can log-in and moddify the report in overleaf
