@@ -52,6 +52,34 @@ def pattern(participle):
     return "other"
 
 
+def read(path):
+    # sep=None lets pandas detect commas or tabs by itself.
+    return pd.read_csv(path, sep=None, engine="python", dtype=str)
+
+
+def score(gold, pred, input_col="phon_lexeme", gold_col="phon_form"):
+    # One row per gold verb, with its prediction and its scores (also used by compare.py).
+    # Match each gold verb with its prediction by the infinitive, normalized the same way
+    # in both files (so "k ɨ n t á" and "kɨntá" count as the same verb).
+    gold = gold.assign(key=gold[input_col].map(normalize))
+    pred = pred.assign(key=pred[input_col].map(normalize))
+    df = gold.merge(pred[["key", "prediction"]], on="key", how="left")
+
+    missing = df["prediction"].isna().sum()
+    if missing:
+        print(f"Warning: {missing} verbs have no prediction (counted as wrong).")
+    df["prediction"] = df["prediction"].fillna("")
+
+    gold_words = df[gold_col].map(normalize)
+    pred_words = df["prediction"].map(normalize)
+    df["correct"] = gold_words == pred_words
+    df["edit_distance"] = [edit_distance(p, g) for p, g in zip(pred_words, gold_words)]
+    df["gold_pattern"] = gold_words.map(pattern)
+    df["pred_pattern"] = pred_words.map(pattern)
+    df["pattern_correct"] = df["gold_pattern"] == df["pred_pattern"]
+    return df
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("gold")
@@ -63,28 +91,7 @@ def main():
     parser.add_argument("--out")
     args = parser.parse_args()
 
-    # sep=None lets pandas detect commas or tabs by itself.
-    gold = pd.read_csv(args.gold, sep=None, engine="python", dtype=str)
-    pred = pd.read_csv(args.predictions, sep=None, engine="python", dtype=str)
-
-    # Match each gold verb with its prediction by the infinitive, normalized the same way
-    # in both files (so "k ɨ n t á" and "kɨntá" count as the same verb).
-    gold["key"] = gold[args.input_col].map(normalize)
-    pred["key"] = pred[args.input_col].map(normalize)
-    df = gold.merge(pred[["key", "prediction"]], on="key", how="left")
-
-    missing = df["prediction"].isna().sum()
-    if missing:
-        print(f"Warning: {missing} verbs have no prediction (counted as wrong).")
-    df["prediction"] = df["prediction"].fillna("")
-
-    gold_words = df[args.gold_col].map(normalize)
-    pred_words = df["prediction"].map(normalize)
-    df["correct"] = gold_words == pred_words
-    df["edit_distance"] = [edit_distance(p, g) for p, g in zip(pred_words, gold_words)]
-    df["gold_pattern"] = gold_words.map(pattern)
-    df["pred_pattern"] = pred_words.map(pattern)
-    df["pattern_correct"] = df["gold_pattern"] == df["pred_pattern"]
+    df = score(read(args.gold), read(args.predictions), args.input_col, args.gold_col)
 
     metrics = {"verbs": ("correct", "size"),
                "accuracy": ("correct", "mean"),
