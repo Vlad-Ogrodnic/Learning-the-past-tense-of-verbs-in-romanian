@@ -1,0 +1,46 @@
+# Evaluation
+
+`evaluate.py` compares a model's predicted participles with the correct (gold) ones.
+
+```
+python evaluation/evaluate.py dataset/phon_lexeme-phon_form.csv predictions.csv --by ending --weight frequency --out results.csv
+```
+
+- `dataset/phon_lexeme-phon_form.csv`: the gold file (made by the dataset scripts), with columns
+  `phon_lexeme, phon_form, lexeme, ending, frequency`.
+- `predictions.csv`: one row per verb, with columns `phon_lexeme` (copied from the gold file)
+  and `prediction`. A verb with no prediction counts as wrong.
+- `--by ending`: also show the results per infinitive ending.
+- `--weight frequency`: also show `token_accuracy`.
+- `--out`: save one row per verb (gold, prediction, scores), to read the errors.
+
+Spaces are removed before comparing, so `k ɨ n t á t` and `kɨntát` are the same word.
+Stress marks count: `kɨntát` and `kɨ́ntat` are different.
+
+## Metrics
+
+| Column | Question it answers | Example |
+|---|---|---|
+| `verbs` | How many verbs are in this group? | |
+| `accuracy` | Is the whole participle exactly right? Share of verbs, every verb counts the same. | *bate → bătut* ✓, *bate → batut* ✗ |
+| `pattern_accuracy` | Is the ending type right (`s`, `ut`, `t`, `at`, `it`, `ât`), whatever the stem? | *bate → batut* ✓ (right `ut`), *bate → bas* ✗ |
+| `mean_edit_distance` | How far is the prediction from the gold form, on average? Number of characters to insert, delete or replace (0 = correct). | *batut* vs *bătut* = 1 |
+| `token_accuracy` | Like `accuracy`, but each verb counts as often as it appears in texts (`--weight`). How many participles would the model get right in real text? | *fi* (13.6M occurrences) weighs more than *abandona* |
+| `macro accuracy` | Printed under each `--by` table: the mean of the groups' accuracies, so every group counts the same, however many verbs it has. | |
+
+Why several: the infinitive ending predicts most participles, so a model can get a high
+`accuracy` overall while failing on the hard verbs. Always look at the results per group.
+
+Example, a trivial predictor (`-a/-i/-î` → add `t`; `-ea` → `-ut`; `-e` → `-s`):
+
+| ending | verbs | accuracy | pattern_accuracy | token_accuracy |
+|---|---|---|---|---|
+| all | 7269 | 0.956 | 0.983 | 0.682 |
+| a | 4627 | 0.999 | 1.000 | 1.000 |
+| e | 283 | 0.046 | 0.661 | 0.042 |
+| ea | 54 | 0.204 | 0.519 | 0.886 |
+| i | 2271 | 0.998 | 0.998 | 0.455 |
+| î | 34 | 1.000 | 1.000 | 1.000 |
+
+Macro accuracy: 0.649. The `i` row has a low `token_accuracy` because of one verb,
+*fi → \*fit*, which is very frequent.

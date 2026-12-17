@@ -1,25 +1,15 @@
-import csv
+import pandas as pd
 
-input_file = 'lexeme-phon_form.csv'
-input_file2 = 'lexeme-phon_lexeme.csv'
-output_file = 'phon_lexeme-phon_form.csv'
+# Joins the phonetic infinitive and the phonetic participle of each verb (by the spelled
+# infinitive, `lexeme`), and adds its ending and corpus frequency.
+participles = pd.read_csv('lexeme-phon_form.csv', dtype=str)
+infinitives = pd.read_csv('lexeme-phon_lexeme.csv', dtype=str)
+frequencies = pd.read_csv('VeLeRo_lexemes.csv', dtype=str).rename(columns={'lexeme_id': 'lexeme'})
 
-with open(input_file, mode='r', encoding='utf-8') as infile, \
-     open(input_file2, mode='r', encoding='utf-8') as infile2, \
-     open(output_file, mode='w', encoding='utf-8', newline='') as outfile:
-    
-    reader = csv.DictReader(infile)
-    reader2 = csv.DictReader(infile2)
-    
-    fieldnames = ['phon_lexeme', 'phon_form']
-    writer = csv.DictWriter(outfile, fieldnames=fieldnames)
-    
-    writer.writeheader()
-    
-    for row,row2 in zip(reader,reader2):
-        #if row.get('cell') == 'inf':
-        writer.writerow({
-            'phon_lexeme': row2.get('phon_lexeme'),#aci
-            'phon_form': row.get('phon_form')
-        })
+verbs = infinitives.merge(participles, on='lexeme').merge(frequencies, on='lexeme', how='left')
 
+# Infinitive ending, from the spelling: a, e, ea, i or î.
+verbs['ending'] = verbs['lexeme'].map(lambda w: 'ea' if w.endswith('ea') else w[-1])
+
+verbs = verbs[['phon_lexeme', 'phon_form', 'lexeme', 'ending', 'frequency']]
+verbs.to_csv('phon_lexeme-phon_form.csv', index=False)
