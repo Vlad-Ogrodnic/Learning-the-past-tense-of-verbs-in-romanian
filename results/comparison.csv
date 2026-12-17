@@ -1,3 +1,4 @@
 model,accuracy,macro_accuracy,token_accuracy,pattern_accuracy,mean_edit_distance,accuracy_a,accuracy_e,accuracy_ea,accuracy_i,accuracy_î
+m0_analogy,0.997,0.99,0.962,0.997,0.009,1.0,0.952,1.0,0.997,1.0
 m3_transformer_gradual_seed1,0.988,0.902,0.959,0.992,0.027,1.0,0.762,0.75,0.997,1.0
 m3_transformer_normal_seed1,0.985,0.867,0.934,0.992,0.034,1.0,0.714,0.625,0.997,1.0

@@ -1,4 +1,7 @@
 lexeme,ending,phon_lexeme,phon_form,prediction,gold_pattern,pred_pattern,model
+scoate,e,s k O á t e,s k ó s,s k O ə t ú t,s,ut,m0_analogy
+fute,e,f ú t e,f u t ú t,f ú s,ut,s,m0_analogy
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m0_analogy
 divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
 renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
 descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1
