@@ -1,12 +1,29 @@
 # Evaluation
 
+All models are trained on `dataset/splits/train.csv` and tested on `dataset/splits/test.csv`
+(made by `dataset/make_split.py`). Each model writes its test predictions to `predictions/`
+(format below), one file per run, e.g. `predictions/m3_transformer_normal_seed1.csv`.
+Put nothing else in `predictions/`.
+
+## Comparing all models: `compare.py`
+
+```
+python evaluation/compare.py dataset/splits/test.csv predictions
+```
+
+Scores every file in `predictions/` and writes:
+- `results/comparison.csv`: one row per model, with all the metrics below, overall and per ending;
+- `results/errors.csv`: every wrong prediction of every model (for qualitative examples).
+
+## One model in detail: `evaluate.py`
+
 `evaluate.py` compares a model's predicted participles with the correct (gold) ones.
 
 ```
-python evaluation/evaluate.py dataset/phon_lexeme-phon_form.csv predictions.csv --by ending --weight frequency --out results.csv
+python evaluation/evaluate.py dataset/splits/test.csv predictions/m3_transformer_normal_seed1.csv --by ending --weight frequency --out results/m3_details.csv
 ```
 
-- `dataset/phon_lexeme-phon_form.csv`: the gold file (made by the dataset scripts), with columns
+- `dataset/splits/test.csv`: the gold file, with columns
   `phon_lexeme, phon_form, lexeme, ending, frequency`.
 - `predictions.csv`: one row per verb, with columns `phon_lexeme` (copied from the gold file)
   and `prediction`. A verb with no prediction counts as wrong.
@@ -16,6 +33,21 @@ python evaluation/evaluate.py dataset/phon_lexeme-phon_form.csv predictions.csv 
 
 Spaces are removed before comparing, so `k ɨ n t á t` and `kɨntát` are the same word.
 Stress marks count: `kɨntát` and `kɨ́ntat` are different.
+
+## Predictions format
+
+Every model must write one CSV file with one row per test verb:
+
+```
+phon_lexeme,prediction
+b á t e,b ə t ú t
+k ɨ n t á,k ɨ n t á t
+```
+
+- `phon_lexeme`: copy it unchanged from the gold file (do not strip stress or rewrite it),
+  otherwise the verb is not matched and counts as missing.
+- `prediction`: the predicted participle in the same phonetic notation as the gold
+  `phon_form`, with stress marks. Spaces between sounds are optional.
 
 ## Metrics
 

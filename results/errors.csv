@@ -1,0 +1,33 @@
+lexeme,ending,phon_lexeme,phon_form,prediction,gold_pattern,pred_pattern,model
+scoate,e,s k O á t e,s k ó s,s k O ə t ú t,s,ut,m0_analogy
+fute,e,f ú t e,f u t ú t,f ú s,ut,s,m0_analogy
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m0_analogy
+divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
+renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
+descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1
+teletransmite,e,t e l e t r a n s m í t e,t e l e t r a n s m í s,t e l e t r a n s m í t,s,it,m3_transformer_gradual_seed1
+scoate,e,s k O á t e,s k ó s,s k ó r t,s,t,m3_transformer_gradual_seed1
+întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n t,ut,t,m3_transformer_gradual_seed1
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m3_transformer_gradual_seed1
+sumete,e,s u m é t e,s u m é s,s u m e t ú t,s,ut,m3_transformer_gradual_seed1
+geme,e,ʤ é m e,ʤ e m ú t,g é m ú t,ut,ut,m3_transformer_gradual_seed1
+refierbe,e,r e f j é r b e,r e f j é r t,r e f j é r b,t,other,m3_transformer_gradual_seed1
+întrevedea,ea,ɨ n t r e v e d E á,ɨ n t r e v ə z ú t,ɨ n t r e v e z ú t,ut,ut,m3_transformer_gradual_seed1
+străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e z E á t,ut,at,m3_transformer_gradual_seed1
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m3_transformer_gradual_seed1
+renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n ə s t ú t,ut,ut,m3_transformer_normal_seed1
+paște,e,p á ʃ t e,p ə s k ú t,p ə s t ú t,ut,ut,m3_transformer_normal_seed1
+antepune,e,a n t e p ú n e,a n t e p ú s,a n t e p ú n t,s,t,m3_transformer_normal_seed1
+extinde,e,e k s t í n d e,e k s t í n s,e k s t i n d ú t,s,ut,m3_transformer_normal_seed1
+răspunde,e,r ə s p ú n d e,r ə s p ú n s,r ə s p ú s,s,s,m3_transformer_normal_seed1
+preface,e,p r e f á ʧ e,p r e f ə k ú t,p r e f ə ʧ ú t,ut,ut,m3_transformer_normal_seed1
+scoate,e,s k O á t e,s k ó s,s k o s t ú t,s,ut,m3_transformer_normal_seed1
+distinge,e,d i s t í n ʤ e,d i s t í n s,d i s t i n ʤ e t,s,t,m3_transformer_normal_seed1
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m3_transformer_normal_seed1
+sumete,e,s u m é t e,s u m é s,s u m e t ú t,s,ut,m3_transformer_normal_seed1
+geme,e,ʤ é m e,ʤ e m ú t,ʤ é m t,ut,t,m3_transformer_normal_seed1
+răstoarce,e,r ə s t O á r ʧ e,r ə s t ó r s,r ə s t ó r r t,s,t,m3_transformer_normal_seed1
+întrevedea,ea,ɨ n t r e v e d E á,ɨ n t r e v ə z ú t,ɨ n t r e v e d ú t,ut,ut,m3_transformer_normal_seed1
+cădea,ea,k ə d E á,k ə z ú t,k ə t ú t,ut,ut,m3_transformer_normal_seed1
+străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d E á t,ut,at,m3_transformer_normal_seed1
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m3_transformer_normal_seed1
