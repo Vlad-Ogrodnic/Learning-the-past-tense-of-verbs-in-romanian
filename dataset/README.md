@@ -1,7 +1,7 @@
 # Dataset
 
 
-Here is a link for the dataset (with 7297 verbs): https://zenodo.org/records/21242751?preview_file=VeLeRo_forms.csv
+Here is a link for the dataset (with 7269 verbs): https://zenodo.org/records/21242751?preview_file=VeLeRo_forms.csv
 
 
 ## the files

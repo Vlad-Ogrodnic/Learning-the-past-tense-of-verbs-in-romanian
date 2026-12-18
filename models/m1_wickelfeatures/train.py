@@ -49,7 +49,7 @@ size = str(args.train_verbs) if args.train_verbs else "all"
 name = f"m1_wickelfeatures_{args.schedule}_{size}_seed{args.seed}"
 
 
-# Datele folosite pentru compararea tuturor modelelor.
+# The data used to compare all models.
 def read_csv(path):
     rows = []
     with open(path, encoding="utf-8", newline="") as f:

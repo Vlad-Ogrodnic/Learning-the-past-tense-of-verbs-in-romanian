@@ -270,6 +270,27 @@ cădea,ea,k ə d E á,k ə z ú t,k ə d ú t,ut,ut,m1_wickelfeatures_staged_all
 scădea,ea,s k ə d E á,s k ə z ú t,s k ə d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
 străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d ɨ́ t,ut,ât,m1_wickelfeatures_staged_all_seed1
 ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m1_wickelfeatures_staged_all_seed1
+daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d e a g r e o t i p á t,at,at,m2_bilstm_attn_seed0
+deliteraturiza,a,d e l i t e r a t u r i z á,d e l i t e r a t u r i z á t,d e l e t i r a t u r i z á t,at,at,m2_bilstm_attn_seed0
+inaugura,a,i n a w g u r á,i n a w g u r á t,i n a g u r á t,at,at,m2_bilstm_attn_seed0
+diferenția,a,d i f e r e n ʦ i á,d i f e r e n ʦ i á t,d e f i r e n ʦ i á t,at,at,m2_bilstm_attn_seed0
+înșeua,a,ɨ n ʃ e w á,ɨ n ʃ e w á t,ɨ n ʃ e á t,at,at,m2_bilstm_attn_seed0
+cocteiliza,a,k o k t e j l i z á,k o k t e j l i z á t,k o k t e l i z á t,at,at,m2_bilstm_attn_seed0
+necesita,a,n e ʧ e s i t á,n e ʧ e s i t á t,n e ʧ e s t i á t,at,at,m2_bilstm_attn_seed0
+descuama,a,d e s k w a m á,d e s k w a m á t,d e s k g a m á t,at,at,m2_bilstm_attn_seed0
+scălâmbăia,a,s k ə l ɨ m b ə j á,s k ə l ɨ m b ə j á t,s k ə l m ɨ b ə j á t,at,at,m2_bilstm_attn_seed0
+pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p e s u d o p r e f i k s á t,at,at,m2_bilstm_attn_seed0
+divide,e,d i v í d e,d i v i d ú t,d i v ɨ d í t,ut,it,m2_bilstm_attn_seed0
+paște,e,p á ʃ t e,p ə s k ú t,p ə k ú t,ut,ut,m2_bilstm_attn_seed0
+extinde,e,e k s t í n d e,e k s t í n s,e k s t i n d ú t,s,ut,m2_bilstm_attn_seed0
+scoate,e,s k O á t e,s k ó s,s k ó p t,s,t,m2_bilstm_attn_seed0
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m2_bilstm_attn_seed0
+sumete,e,s u m é t e,s u m é s,s u m e s t ú t,s,ut,m2_bilstm_attn_seed0
+pedepsi,i,p e d e p s í,p e d e p s í t,p e d e s p í t,it,it,m2_bilstm_attn_seed0
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_seed0
+înrâuri,i,ɨ n r ɨ u r í,ɨ n r ɨ u r í t,ɨ n r u ɨ r í t,it,it,m2_bilstm_attn_seed0
+bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t E o k ə r í t,it,it,m2_bilstm_attn_seed0
+zgâmboi,i,z g ɨ m b o í,z g ɨ m b o í t,g z ɨ m b o í t,it,it,m2_bilstm_attn_seed0
 divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
 renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
 descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1

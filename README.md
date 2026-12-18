@@ -28,10 +28,11 @@ so you can start at step 3.
    python models/m1_wickelfeatures/train.py --train-verbs 0 --log-every 10
    python models/m1_wickelfeatures/train.py --schedule staged --train-verbs 420 --log-every 10
    python models/m1_wickelfeatures/train.py --schedule staged --train-verbs 0 --log-every 10
+   python models/m2_seq2seq/seq2seq.py
    python models/m3_transformer/train.py --schedule normal
    python models/m3_transformer/train.py --schedule gradual
    ```
-   M0 takes seconds; each M1 and M3 run takes about 10-20 minutes on a laptop CPU.
+   M0 takes seconds; each M1, M2 and M3 run takes about 10-20 minutes on a laptop CPU.
 4. Compare all models (from the repo root): writes `results/comparison.csv` and `results/errors.csv`.
    ```
    python evaluation/compare.py dataset/splits/test.csv predictions
@@ -40,11 +41,11 @@ so you can start at step 3.
 See `evaluation/README.md` for what each metric means and the format a model's predictions must have.
 
 # dataset
-Here is a link for the dataset (with 7297 verbs): https://zenodo.org/records/21242751?preview_file=VeLeRo_forms.csv
+Here is a link for the dataset (with 7269 verbs): https://zenodo.org/records/21242751?preview_file=VeLeRo_forms.csv
 
 it's also on the repo
 
-the tense forms are written phonetically (but root is written as-is)
+both the infinitive and the participle are written phonetically (the spelled infinitive is kept in the `lexeme` column)
 
 ## the files
 * phon_lexeme-phon_form.csv: cleaned csv containg data of the form root:past_tense, both phonetically

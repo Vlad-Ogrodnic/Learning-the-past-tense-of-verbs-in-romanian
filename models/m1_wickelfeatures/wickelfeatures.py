@@ -1,54 +1,54 @@
 """
-Wickelfeatures, versiunea simplificata si usor de inteles (fara PyTorch).
+Wickelfeatures, a simplified and easy-to-follow version (no PyTorch).
 
-Ideea in 4 pasi:
-  1. Fiecare sunet are cateva TRASATURI (ex: 'k' = oprit, velar, fara voce, nepunctat).
-  2. Un WICKELPHONE e un sunet impreuna cu vecinii lui:  (anterior, central, urmator).
-         'f a k' -> (#,f,a) (f,a,k) (a,k,#)       # = limita cuvantului
-  3. Un WICKELFEATURE e o trasatura din fiecare dintre cele 3 sunete:
-         (trasatura anterior, trasatura central, trasatura urmator)
-     Deci un Wickelphone aprinde mai multe Wickelfeatures (nu doar una).
-     Asa sunete asemanatoare (ex: 'p' si 'b') au Wickelfeatures comune
-     => reteaua poate generaliza, ceea ce one-hot pe pozitii nu permite.
-  4. Un cuvant = vectorul 0/1 cu toate Wickelfeatures aprinse de Wickelphones lui.
-     Ordinea e implicita (nu mai exista "pozitia 3"), la fel ca in R&M 1986.
+The idea in 4 steps:
+  1. Each sound has a few FEATURES (e.g. 'k' = stop, velar, voiceless).
+  2. A WICKELPHONE is a sound together with its neighbors: (previous, center, next).
+         'f a k' -> (#,f,a) (f,a,k) (a,k,#)       # = word boundary
+  3. A WICKELFEATURE is one feature from each of the 3 sounds:
+         (feature of previous, feature of center, feature of next)
+     So one Wickelphone turns on several Wickelfeatures (not just one).
+     This way similar sounds (e.g. 'p' and 'b') share Wickelfeatures
+     => the network can generalize, which one-hot by position does not allow.
+  4. A word = the 0/1 vector of all Wickelfeatures turned on by its Wickelphones.
+     Order is implicit (there is no "position 3" anymore), as in R&M 1986.
 """
 from itertools import product
 import numpy as np
 
-BOUNDARY = ('boundary', '#')          # trasatura speciala pentru limita cuvantului
+BOUNDARY = ('boundary', '#')          # special feature for the word boundary
 
 # --------------------------------------------------------------------------
-# 1. Tabelul de trasaturi:  sunet -> (manner, place, voice/height)
-#    + 'stress' se deduce din simbol (á, í, ú, é, ó, ɨ́ = accentuate)
+# 1. Feature table:  sound -> (manner, place, voice/height)
+#    + 'stress' comes from the symbol (á, í, ú, é, ó, ɨ́ = stressed)
 # --------------------------------------------------------------------------
 FEATURES = {
-    # simbol: (felul articularii, locul articularii, vocea / inaltimea)
-    # --- oclusive
+    # symbol: (manner of articulation, place of articulation, voicing / height)
+    # --- stops
     'p': ('stop', 'labial', 'voiceless'),  'b': ('stop', 'labial', 'voiced'),
     't': ('stop', 'coronal', 'voiceless'), 'd': ('stop', 'coronal', 'voiced'),
     'k': ('stop', 'velar', 'voiceless'),   'g': ('stop', 'velar', 'voiced'),
-    # --- africate
+    # --- affricates
     'ʦ': ('affricate', 'coronal', 'voiceless'),
     'ʧ': ('affricate', 'palatal', 'voiceless'),
     'ʤ': ('affricate', 'palatal', 'voiced'),
-    # --- fricative
+    # --- fricatives
     'f': ('fricative', 'labial', 'voiceless'),  'v': ('fricative', 'labial', 'voiced'),
     's': ('fricative', 'coronal', 'voiceless'), 'z': ('fricative', 'coronal', 'voiced'),
     'ʃ': ('fricative', 'palatal', 'voiceless'), 'ʒ': ('fricative', 'palatal', 'voiced'),
     'h': ('fricative', 'velar', 'voiceless'),
-    # --- nazale, lichide, semivocale
+    # --- nasals, liquids, glides
     'm': ('nasal', 'labial', 'voiced'),   'n': ('nasal', 'coronal', 'voiced'),
     'r': ('liquid', 'coronal', 'voiced'), 'l': ('liquid', 'coronal', 'voiced'),
     'j': ('glide', 'palatal', 'voiced'),  'w': ('glide', 'labial', 'voiced'),
-    'E': ('glide', 'front', 'voiced'),    'O': ('glide', 'back', 'voiced'),  # e/o din diftongi (ea, oa)
-    # --- vocale (neaccentuate)
+    'E': ('glide', 'front', 'voiced'),    'O': ('glide', 'back', 'voiced'),  # e/o in diphthongs (ea, oa)
+    # --- vowels (unstressed)
     'i': ('vowel', 'front', 'high'),   'e': ('vowel', 'front', 'mid'),
     'ə': ('vowel', 'central', 'mid'),  'a': ('vowel', 'central', 'low'),
     'ɨ': ('vowel', 'central', 'high'),
     'u': ('vowel', 'back', 'high'),    'o': ('vowel', 'back', 'mid'),
 }
-# vocalele accentuate = vocala de baza + stress
+# stressed vowels = base vowel + stress
 STRESSED = {'á': 'a', 'í': 'i', 'ú': 'u', 'é': 'e', 'ó': 'o', 'ɨ́': 'ɨ'}
 
 DIMS = ['manner', 'place', 'voice/height', 'stress']
@@ -63,13 +63,13 @@ def phoneme_features(symbol):
     if symbol in STRESSED:
         base, stress = STRESSED[symbol], 'stressed'
     if base not in FEATURES:
-        raise KeyError(f"Sunet necunoscut '{symbol}': adauga-l in FEATURES")
+        raise KeyError(f"Unknown sound '{symbol}': add it to FEATURES")
     manner, place, vh = FEATURES[base]
     return list(zip(DIMS, (manner, place, vh, stress)))
 
 
 # --------------------------------------------------------------------------
-# 2. Wickelphones si Wickelfeatures
+# 2. Wickelphones and Wickelfeatures
 # --------------------------------------------------------------------------
 def wickelphones(phonemes):
     p = ['#'] + list(phonemes) + ['#']
@@ -77,10 +77,10 @@ def wickelphones(phonemes):
 
 
 def wickelfeatures_of_wickelphone(wp, reduce=True):
-    """Toate combinatiile (trasatura anterior x central x urmator).
-    reduce=True: ca in R&M, pastram doar triplele in care trasaturile vecinilor sunt
-    din ACEEASI dimensiune (ex: manner-manner). Reduce numarul de unitati ~4x,
-    fara pierdere mare de informatie (fiecare trasatura apare in continuare de mai multe ori)."""
+    """All combinations (feature of previous x center x next).
+    reduce=True: as in R&M, keep only the triples where the two neighbors' features
+    are from the SAME dimension (e.g. manner-manner). This cuts the number of units ~4x
+    without losing much information (each feature still appears several times)."""
     prev, cur, nxt = wp
     out = []
     for fp, fc, fn in product(phoneme_features(prev), phoneme_features(cur), phoneme_features(nxt)):
@@ -91,7 +91,7 @@ def wickelfeatures_of_wickelphone(wp, reduce=True):
 
 
 def wickelfeatures(phonemes, reduce=True):
-    """Multimea de Wickelfeatures aprinse de un cuvant (lista de sunete)."""
+    """The set of Wickelfeatures turned on by a word (a list of sounds)."""
     s = set()
     for wp in wickelphones(phonemes):
         s.update(wickelfeatures_of_wickelphone(wp, reduce))
@@ -99,10 +99,10 @@ def wickelfeatures(phonemes, reduce=True):
 
 
 # --------------------------------------------------------------------------
-# 3. Vocabular + codare in vector 0/1
+# 3. Vocabulary + encoding as a 0/1 vector
 # --------------------------------------------------------------------------
 def build_vocab(words, reduce=True):
-    """words: lista de liste de sunete -> dict {wickelfeature: index}"""
+    """words: list of lists of sounds -> dict {wickelfeature: index}"""
     feats = set()
     for w in words:
         feats |= wickelfeatures(w, reduce)
@@ -114,7 +114,7 @@ def active_indices(phonemes, vocab, reduce=True):
 
 
 def encode(words, vocab, reduce=True):
-    """lista de cuvinte -> matrice (n_cuvinte, n_wickelfeatures) cu 0/1"""
+    """list of words -> 0/1 matrix (n_words, n_wickelfeatures)"""
     M = np.zeros((len(words), len(vocab)), dtype=np.float32)
     for r, w in enumerate(words):
         M[r, active_indices(w, vocab, reduce)] = 1.0
@@ -122,15 +122,15 @@ def encode(words, vocab, reduce=True):
 
 
 # --------------------------------------------------------------------------
-# 4. Decodare: reteaua da probabilitati pe Wickelfeatures, nu litere.
-#    Alegem dintre cateva forme-candidat pe cea care se potriveste cel mai bine.
-#    (R&M foloseau o "binding network" pentru generare libera - pas urmator.)
+# 4. Decoding: the network gives probabilities for Wickelfeatures, not letters.
+#    We pick, among a few candidate forms, the one that fits best.
+#    (R&M used a "binding network" for free generation - a possible next step.)
 # --------------------------------------------------------------------------
 SUFFIXES = [['á', 't'], ['í', 't'], ['ú', 't'], ['ɨ́', 't']]
 
 
 def candidates(inf, gold=None):
-    """Forme posibile de participiu pentru un infinitiv: infinitiv+t, tulpina+sufix, (+ forma corecta)."""
+    """Possible participle forms for an infinitive: infinitive+t, stem+suffix, (+ the correct form)."""
     c = {tuple(inf) + ('t',)}
     for k in (1, 2):
         for s in SUFFIXES:
@@ -141,8 +141,8 @@ def candidates(inf, gold=None):
 
 
 def decode(probs, cands, vocab, reduce=True):
-    """probs: probabilitatile retelei (n_wickelfeatures,). Intoarce candidatul cu scor maxim.
-    scor = log-verosimilitatea (Bernoulli) a vectorului 0/1 al candidatului."""
+    """probs: the network's probabilities (n_wickelfeatures,). Returns the candidate with the highest score.
+    score = the (Bernoulli) log-likelihood of the candidate's 0/1 vector."""
     p = np.clip(probs, 1e-6, 1 - 1e-6)
     lp, l1p = np.log(p), np.log(1 - p)
     base = l1p.sum()
