@@ -2,6 +2,30 @@ lexeme,ending,phon_lexeme,phon_form,prediction,gold_pattern,pred_pattern,model
 scoate,e,s k O á t e,s k ó s,s k O ə t ú t,s,ut,m0_analogy
 fute,e,f ú t e,f u t ú t,f ú s,ut,s,m0_analogy
 ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m0_analogy
+augmenta,a,a w g m e n t á,a w g m e n t á t,a g m e n t á t,at,at,m2_bilstm_attn_seed0
+familiariza,a,f a m i l i a r i z á,f a m i l i a r i z á t,f a m i l i r a i z á t,at,at,m2_bilstm_attn_seed0
+daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d a r e g o t i p á t,at,at,m2_bilstm_attn_seed0
+inaugura,a,i n a w g u r á,i n a w g u r á t,i n a ʒ g u r á t,at,at,m2_bilstm_attn_seed0
+conflictualiza,a,k o n f l i k t w a l i z á,k o n f l i k t w a l i z á t,k o n f l i k t a l i z á t,at,at,m2_bilstm_attn_seed0
+deșabloniza,a,d e ʃ a b l o n i z á,d e ʃ a b l o n i z á t,d e ʃ b a l o n i z á t,at,at,m2_bilstm_attn_seed0
+pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p s e u d p o r e f i k s á t,at,at,m2_bilstm_attn_seed0
+divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m2_bilstm_attn_seed0
+descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e k s ú t,ut,ut,m2_bilstm_attn_seed0
+paște,e,p á ʃ t e,p ə s k ú t,p ə ú t,ut,ut,m2_bilstm_attn_seed0
+premerge,e,p r e m é r ʤ e,p r e m é r s,p r e m e r g ú t,s,ut,m2_bilstm_attn_seed0
+scoate,e,s k O á t e,s k ó s,s k ó t,s,t,m2_bilstm_attn_seed0
+întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n s,ut,s,m2_bilstm_attn_seed0
+fute,e,f ú t e,f u t ú t,f ə s ú t,ut,ut,m2_bilstm_attn_seed0
+emerge,e,e m é r ʤ e,e m é r s,e m e r g ú t,s,ut,m2_bilstm_attn_seed0
+sumete,e,s u m é t e,s u m é s,s u m s e k ú t,s,ut,m2_bilstm_attn_seed0
+refierbe,e,r e f j é r b e,r e f j é r t,r e f j e r b ú t,t,ut,m2_bilstm_attn_seed0
+autoliniști,i,a u t o l i n i ʃ t í,a u t o l i n i ʃ t í t,a u t o l i n í t,it,it,m2_bilstm_attn_seed0
+pustii,i,p u s t i í,p u s t i í t,p u s t í t,it,it,m2_bilstm_attn_seed0
+hojbăi,i,h o ʒ b ə í,h o ʒ b ə í t,h o b ʒ ə í t,it,it,m2_bilstm_attn_seed0
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_seed0
+zădărnici,i,z ə d ə r n i ʧ í,z ə d ə r n i ʧ í t,z ə d ə r n í t,it,it,m2_bilstm_attn_seed0
+slugărnici,i,s l u g ə r n i ʧ í,s l u g ə r n i ʧ í t,s u l g ə r n i ʧ í t,it,it,m2_bilstm_attn_seed0
+bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t ə z ə r í t,it,it,m2_bilstm_attn_seed0
 divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
 renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
 descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1
