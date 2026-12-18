@@ -270,27 +270,84 @@ cădea,ea,k ə d E á,k ə z ú t,k ə d ú t,ut,ut,m1_wickelfeatures_staged_all
 scădea,ea,s k ə d E á,s k ə z ú t,s k ə d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
 străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d ɨ́ t,ut,ât,m1_wickelfeatures_staged_all_seed1
 ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m1_wickelfeatures_staged_all_seed1
-daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d e a g r e o t i p á t,at,at,m2_bilstm_attn_seed0
-deliteraturiza,a,d e l i t e r a t u r i z á,d e l i t e r a t u r i z á t,d e l e t i r a t u r i z á t,at,at,m2_bilstm_attn_seed0
-inaugura,a,i n a w g u r á,i n a w g u r á t,i n a g u r á t,at,at,m2_bilstm_attn_seed0
-diferenția,a,d i f e r e n ʦ i á,d i f e r e n ʦ i á t,d e f i r e n ʦ i á t,at,at,m2_bilstm_attn_seed0
-înșeua,a,ɨ n ʃ e w á,ɨ n ʃ e w á t,ɨ n ʃ e á t,at,at,m2_bilstm_attn_seed0
-cocteiliza,a,k o k t e j l i z á,k o k t e j l i z á t,k o k t e l i z á t,at,at,m2_bilstm_attn_seed0
-necesita,a,n e ʧ e s i t á,n e ʧ e s i t á t,n e ʧ e s t i á t,at,at,m2_bilstm_attn_seed0
-descuama,a,d e s k w a m á,d e s k w a m á t,d e s k g a m á t,at,at,m2_bilstm_attn_seed0
-scălâmbăia,a,s k ə l ɨ m b ə j á,s k ə l ɨ m b ə j á t,s k ə l m ɨ b ə j á t,at,at,m2_bilstm_attn_seed0
-pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p e s u d o p r e f i k s á t,at,at,m2_bilstm_attn_seed0
-divide,e,d i v í d e,d i v i d ú t,d i v ɨ d í t,ut,it,m2_bilstm_attn_seed0
-paște,e,p á ʃ t e,p ə s k ú t,p ə k ú t,ut,ut,m2_bilstm_attn_seed0
-extinde,e,e k s t í n d e,e k s t í n s,e k s t i n d ú t,s,ut,m2_bilstm_attn_seed0
-scoate,e,s k O á t e,s k ó s,s k ó p t,s,t,m2_bilstm_attn_seed0
-fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m2_bilstm_attn_seed0
-sumete,e,s u m é t e,s u m é s,s u m e s t ú t,s,ut,m2_bilstm_attn_seed0
-pedepsi,i,p e d e p s í,p e d e p s í t,p e d e s p í t,it,it,m2_bilstm_attn_seed0
-ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_seed0
-înrâuri,i,ɨ n r ɨ u r í,ɨ n r ɨ u r í t,ɨ n r u ɨ r í t,it,it,m2_bilstm_attn_seed0
-bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t E o k ə r í t,it,it,m2_bilstm_attn_seed0
-zgâmboi,i,z g ɨ m b o í,z g ɨ m b o í t,g z ɨ m b o í t,it,it,m2_bilstm_attn_seed0
+preîntâmpina,a,p r e ɨ n t ɨ m p i n á,p r e ɨ n t ɨ m p i n á t,p r e ɨ n t ɨ p i n á t,at,at,m2_bilstm_attn_gradual_seed0
+readmonesta,a,r e a d m o n e s t á,r e a d m o n e s t á t,r e a d m o n s t e á t,at,at,m2_bilstm_attn_gradual_seed0
+cloroformiza,a,k l o r o f o r m i z á,k l o r o f o r m i z á t,k l o r o f r o m i z á t,at,at,m2_bilstm_attn_gradual_seed0
+augmenta,a,a w g m e n t á,a w g m e n t á t,a g ʤ e m t á t,at,at,m2_bilstm_attn_gradual_seed0
+cosponsoriza,a,k o s p o n s o r i z á,k o s p o n s o r i z á t,k o s p o n s e r i z á t,at,at,m2_bilstm_attn_gradual_seed0
+autodemasca,a,a u t o d e m a s k á,a u t o d e m a s k á t,a u t o d e m a k s á t,at,at,m2_bilstm_attn_gradual_seed0
+aristocratiza,a,a r i s t o k r a t i z á,a r i s t o k r a t i z á t,a r i s t o g r a t i z á t,at,at,m2_bilstm_attn_gradual_seed0
+reîmbărbăta,a,r e ɨ m b ə r b ə t á,r e ɨ m b ə r b ə t á t,r e ɨ m b r ə b t á t,at,at,m2_bilstm_attn_gradual_seed0
+inaugura,a,i n a w g u r á,i n a w g u r á t,i n a g o t u r á t,at,at,m2_bilstm_attn_gradual_seed0
+voala,a,v O a l á,v O a l á t,v ɨ l á t,at,at,m2_bilstm_attn_gradual_seed0
+teleradiografia,a,t e l e r a d i o g r a f i á,t e l e r a d i o g r a f i á t,t e r e l a p o z a r i m á t,at,at,m2_bilstm_attn_gradual_seed0
+degrosisa,a,d e g r o s i s á,d e g r o s i s á t,d e g r o s i á t,at,at,m2_bilstm_attn_gradual_seed0
+camufla,a,k a m u f l á,k a m u f l á t,k a m u l f á t,at,at,m2_bilstm_attn_gradual_seed0
+autoevidenția,a,a u t o e v i d e n ʦ i á,a u t o e v i d e n ʦ i á t,a u t o e v a d e n i ʦ á t,at,at,m2_bilstm_attn_gradual_seed0
+înșeua,a,ɨ n ʃ e w á,ɨ n ʃ e w á t,ɨ n ʃ e ʤ á t,at,at,m2_bilstm_attn_gradual_seed0
+supratraversa,a,s u p r a t r a v e r s á,s u p r a t r a v e r s á t,s u p r a r a ʧ e r s á t,at,at,m2_bilstm_attn_gradual_seed0
+segmenta,a,s e g m e n t á,s e g m e n t á t,s e m g e n t á t,at,at,m2_bilstm_attn_gradual_seed0
+conflictualiza,a,k o n f l i k t w a l i z á,k o n f l i k t w a l i z á t,k o n f l i k t a l i z á t,at,at,m2_bilstm_attn_gradual_seed0
+autoportretiza,a,a u t o p o r t r e t i z á,a u t o p o r t r e t i z á t,a u t o p r o t r e t i z á t,at,at,m2_bilstm_attn_gradual_seed0
+îngâmfa,a,ɨ n g ɨ m f á,ɨ n g ɨ m f á t,ɨ n g ɨ m á t,at,at,m2_bilstm_attn_gradual_seed0
+filozofa,a,f i l o z o f á,f i l o z o f á t,f i l o z u á t,at,at,m2_bilstm_attn_gradual_seed0
+cocteiliza,a,k o k t e j l i z á,k o k t e j l i z á t,k o k t e j i l z á t,at,at,m2_bilstm_attn_gradual_seed0
+parcheriza,a,p a r k e r i z á,p a r k e r i z á t,p a r k r e i z á t,at,at,m2_bilstm_attn_gradual_seed0
+descuama,a,d e s k w a m á,d e s k w a m á t,d e s k e m á t,at,at,m2_bilstm_attn_gradual_seed0
+scălâmbăia,a,s k ə l ɨ m b ə j á,s k ə l ɨ m b ə j á t,s k ə l b ɨ m ə j á t,at,at,m2_bilstm_attn_gradual_seed0
+pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p e s u d o r p e f i k s á t,at,at,m2_bilstm_attn_gradual_seed0
+divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m2_bilstm_attn_gradual_seed0
+renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n ə k ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e m ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+paște,e,p á ʃ t e,p ə s k ú t,p ə k ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+antepune,e,a n t e p ú n e,a n t e p ú s,a t e n p ú s,s,s,m2_bilstm_attn_gradual_seed0
+teletransmite,e,t e l e t r a n s m í t e,t e l e t r a n s m í s,t e l e r t a n s m í s,s,s,m2_bilstm_attn_gradual_seed0
+premerge,e,p r e m é r ʤ e,p r e m é r s,p r e m ú r s,s,s,m2_bilstm_attn_gradual_seed0
+scoate,e,s k O á t e,s k ó s,s k ú s,s,s,m2_bilstm_attn_gradual_seed0
+alege,e,a l é ʤ e,a l é s,a l e m ú t,s,ut,m2_bilstm_attn_gradual_seed0
+întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n s,ut,s,m2_bilstm_attn_gradual_seed0
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+emerge,e,e m é r ʤ e,e m é r s,e m e r ú t,s,ut,m2_bilstm_attn_gradual_seed0
+sumete,e,s u m é t e,s u m é s,s u m e s t ú t,s,ut,m2_bilstm_attn_gradual_seed0
+combate,e,k o m b á t e,k o m b ə t ú t,k o m b ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+refierbe,e,r e f j é r b e,r e f j é r t,r e f j e b r ú t,t,ut,m2_bilstm_attn_gradual_seed0
+întortochea,ea,ɨ n t o r t o k j á,ɨ n t o r t o k j á t,ɨ n t o r k j o k á t,at,at,m2_bilstm_attn_gradual_seed0
+străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v ə d ú t,ut,ut,m2_bilstm_attn_gradual_seed0
+reîntâlni,i,r e ɨ n t ɨ l n í,r e ɨ n t ɨ l n í t,r e ɨ n t ɨ r n í t,it,it,m2_bilstm_attn_gradual_seed0
+meșteșugări,i,m e ʃ t e ʃ u g ə r í,m e ʃ t e ʃ u g ə r í t,m e ʃ t u g ə g r í t,it,it,m2_bilstm_attn_gradual_seed0
+țârlâi,i,ʦ ɨ r l ɨ í,ʦ ɨ r l ɨ í t,ʦ ɨ r l í t,it,it,m2_bilstm_attn_gradual_seed0
+hodorogi,i,h o d o r o ʤ í,h o d o r o ʤ í t,h o d o r ə í t,it,it,m2_bilstm_attn_gradual_seed0
+bezmetici,i,b e z m e t i ʧ í,b e z m e t i ʧ í t,b e z e m t i ʧ í t,it,it,m2_bilstm_attn_gradual_seed0
+fățărnici,i,f ə ʦ ə r n i ʧ í,f ə ʦ ə r n i ʧ í t,f ə k ə r n i ʧ í t,it,it,m2_bilstm_attn_gradual_seed0
+metahirisi,i,m e t a h i r i s í,m e t a h i r i s í t,m e t a h r i s í t,it,it,m2_bilstm_attn_gradual_seed0
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_gradual_seed0
+șovâlcăi,i,ʃ o v ɨ l k ə í,ʃ o v ɨ l k ə í t,ʃ o v g ə l í t,it,it,m2_bilstm_attn_gradual_seed0
+crohmăli,i,k r o h m ə l í,k r o h m ə l í t,k r o m p ə l í t,it,it,m2_bilstm_attn_gradual_seed0
+jnăpăi,i,ʒ n ə p ə í,ʒ n ə p ə í t,ʒ ə n p ə í t,it,it,m2_bilstm_attn_gradual_seed0
+bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l l e k o t ə r í t,it,it,m2_bilstm_attn_gradual_seed0
+pălăvrăgi,i,p ə l ə v r ə ʤ í,p ə l ə v r ə ʤ í t,p ə l ə l ə ʤ í t,it,it,m2_bilstm_attn_gradual_seed0
+leorpăi,i,l E o r p ə í,l E o r p ə í t,l h r o p ə í t,it,it,m2_bilstm_attn_gradual_seed0
+daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d e a g r e o t i p á t,at,at,m2_bilstm_attn_normal_seed0
+deliteraturiza,a,d e l i t e r a t u r i z á,d e l i t e r a t u r i z á t,d e l e t i r a t u r i z á t,at,at,m2_bilstm_attn_normal_seed0
+inaugura,a,i n a w g u r á,i n a w g u r á t,i n a g u r á t,at,at,m2_bilstm_attn_normal_seed0
+diferenția,a,d i f e r e n ʦ i á,d i f e r e n ʦ i á t,d e f i r e n ʦ i á t,at,at,m2_bilstm_attn_normal_seed0
+înșeua,a,ɨ n ʃ e w á,ɨ n ʃ e w á t,ɨ n ʃ e á t,at,at,m2_bilstm_attn_normal_seed0
+cocteiliza,a,k o k t e j l i z á,k o k t e j l i z á t,k o k t e l i z á t,at,at,m2_bilstm_attn_normal_seed0
+necesita,a,n e ʧ e s i t á,n e ʧ e s i t á t,n e ʧ e s t i á t,at,at,m2_bilstm_attn_normal_seed0
+descuama,a,d e s k w a m á,d e s k w a m á t,d e s k g a m á t,at,at,m2_bilstm_attn_normal_seed0
+scălâmbăia,a,s k ə l ɨ m b ə j á,s k ə l ɨ m b ə j á t,s k ə l m ɨ b ə j á t,at,at,m2_bilstm_attn_normal_seed0
+pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p e s u d o p r e f i k s á t,at,at,m2_bilstm_attn_normal_seed0
+divide,e,d i v í d e,d i v i d ú t,d i v ɨ d í t,ut,it,m2_bilstm_attn_normal_seed0
+paște,e,p á ʃ t e,p ə s k ú t,p ə k ú t,ut,ut,m2_bilstm_attn_normal_seed0
+extinde,e,e k s t í n d e,e k s t í n s,e k s t i n d ú t,s,ut,m2_bilstm_attn_normal_seed0
+scoate,e,s k O á t e,s k ó s,s k ó p t,s,t,m2_bilstm_attn_normal_seed0
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m2_bilstm_attn_normal_seed0
+sumete,e,s u m é t e,s u m é s,s u m e s t ú t,s,ut,m2_bilstm_attn_normal_seed0
+pedepsi,i,p e d e p s í,p e d e p s í t,p e d e s p í t,it,it,m2_bilstm_attn_normal_seed0
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_normal_seed0
+înrâuri,i,ɨ n r ɨ u r í,ɨ n r ɨ u r í t,ɨ n r u ɨ r í t,it,it,m2_bilstm_attn_normal_seed0
+bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t E o k ə r í t,it,it,m2_bilstm_attn_normal_seed0
+zgâmboi,i,z g ɨ m b o í,z g ɨ m b o í t,g z ɨ m b o í t,it,it,m2_bilstm_attn_normal_seed0
 divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
 renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
 descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1
