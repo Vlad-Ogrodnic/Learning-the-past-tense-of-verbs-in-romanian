@@ -90,6 +90,7 @@ def prepareData():
 
     print("symbols: source %d, target %d" % (input_lang.n_words, output_lang.n_words))
     print("train/dev/test:", len(train_pairs), len(dev_pairs), len(test_pairs))
+    
     return input_lang, output_lang, train_pairs, dev_pairs, test_pairs
 
 
@@ -147,6 +148,7 @@ class EncoderRNN(nn.Module):
         # merge forward/backward final states into the decoder's initial state
         hidden = torch.tanh(self.hidden_bridge(torch.cat((hidden[0::2], hidden[1::2]), dim=2)))
         cell = torch.tanh(self.cell_bridge(torch.cat((cell[0::2], cell[1::2]), dim=2)))
+        
         return output, (hidden, cell), input.ne(0)
 
 
@@ -174,25 +176,29 @@ class AttnDecoderRNN(nn.Module):
         self.out = nn.Linear(hidden_size, output_size)
 
     def forward(self, encoder_outputs, encoder_hidden, encoder_mask, target_tensor=None):
-        """Run teacher-forced decoding for training."""
+        # Teacher-forced decoding for training
         if target_tensor is None:
             raise ValueError("target_tensor is required; use greedy_decode for inference")
 
         decoder_input = torch.full((encoder_outputs.size(0), 1), SOS_token,
                                    dtype=torch.long, device=encoder_outputs.device)
         hidden, outputs = encoder_hidden, []
+        
         for i in range(target_tensor.size(1)):
             output, hidden = self.forward_step(
                 decoder_input, hidden, encoder_outputs, encoder_mask)
             outputs.append(output)
             decoder_input = target_tensor[:, i:i + 1]
+
         return F.log_softmax(torch.cat(outputs, dim=1), dim=-1)
 
     def forward_step(self, decoder_input, hidden, encoder_outputs, encoder_mask):
         context = self.attention(
             hidden[0][-1].unsqueeze(1), encoder_outputs, encoder_mask)
+        
         output, hidden = self.lstm(
             torch.cat((self.embedding(decoder_input), context), dim=2), hidden)
+        
         return self.out(output), hidden
 
     @torch.no_grad()
@@ -208,11 +214,14 @@ class AttnDecoderRNN(nn.Module):
         for _ in range(max_length):
             logits, hidden = self.forward_step(decoder_input, hidden, encoder_outputs, encoder_mask)
             logits[:, :, SOS_token] = float("-inf")
+            
             next_tokens = logits.argmax(dim=-1).squeeze(1)
             next_tokens = torch.where(finished, torch.full_like(next_tokens, EOS_token), next_tokens)
             sequences.append(next_tokens)
+            
             finished |= next_tokens.eq(EOS_token)
             decoder_input = next_tokens.unsqueeze(1)
+            
             if finished.all():
                 break
 
