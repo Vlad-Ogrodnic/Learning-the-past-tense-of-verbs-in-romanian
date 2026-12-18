@@ -124,30 +124,173 @@ cădea,ea,k ə d E á,k ə z ú t,k ə d ú t,ut,ut,m1_wickelfeatures_normal_all
 scădea,ea,s k ə d E á,s k ə z ú t,s k ə d ú t,ut,ut,m1_wickelfeatures_normal_all_seed1
 străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d ú t,ut,ut,m1_wickelfeatures_normal_all_seed1
 ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m1_wickelfeatures_normal_all_seed1
-augmenta,a,a w g m e n t á,a w g m e n t á t,a g m e n t á t,at,at,m2_bilstm_attn_seed0
-familiariza,a,f a m i l i a r i z á,f a m i l i a r i z á t,f a m i l i r a i z á t,at,at,m2_bilstm_attn_seed0
-daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d a r e g o t i p á t,at,at,m2_bilstm_attn_seed0
-inaugura,a,i n a w g u r á,i n a w g u r á t,i n a ʒ g u r á t,at,at,m2_bilstm_attn_seed0
-conflictualiza,a,k o n f l i k t w a l i z á,k o n f l i k t w a l i z á t,k o n f l i k t a l i z á t,at,at,m2_bilstm_attn_seed0
-deșabloniza,a,d e ʃ a b l o n i z á,d e ʃ a b l o n i z á t,d e ʃ b a l o n i z á t,at,at,m2_bilstm_attn_seed0
-pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p s e u d p o r e f i k s á t,at,at,m2_bilstm_attn_seed0
-divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m2_bilstm_attn_seed0
-descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e k s ú t,ut,ut,m2_bilstm_attn_seed0
-paște,e,p á ʃ t e,p ə s k ú t,p ə ú t,ut,ut,m2_bilstm_attn_seed0
-premerge,e,p r e m é r ʤ e,p r e m é r s,p r e m e r g ú t,s,ut,m2_bilstm_attn_seed0
-scoate,e,s k O á t e,s k ó s,s k ó t,s,t,m2_bilstm_attn_seed0
-întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n s,ut,s,m2_bilstm_attn_seed0
-fute,e,f ú t e,f u t ú t,f ə s ú t,ut,ut,m2_bilstm_attn_seed0
-emerge,e,e m é r ʤ e,e m é r s,e m e r g ú t,s,ut,m2_bilstm_attn_seed0
-sumete,e,s u m é t e,s u m é s,s u m s e k ú t,s,ut,m2_bilstm_attn_seed0
-refierbe,e,r e f j é r b e,r e f j é r t,r e f j e r b ú t,t,ut,m2_bilstm_attn_seed0
-autoliniști,i,a u t o l i n i ʃ t í,a u t o l i n i ʃ t í t,a u t o l i n í t,it,it,m2_bilstm_attn_seed0
-pustii,i,p u s t i í,p u s t i í t,p u s t í t,it,it,m2_bilstm_attn_seed0
-hojbăi,i,h o ʒ b ə í,h o ʒ b ə í t,h o b ʒ ə í t,it,it,m2_bilstm_attn_seed0
+învia,a,ɨ n v i á,ɨ n v i á t,ɨ n v í t,at,it,m1_wickelfeatures_staged_420_seed1
+alimba,a,a l i m b á,a l i m b á t,a l i m á t,at,at,m1_wickelfeatures_staged_420_seed1
+junghia,a,ʒ u n g i á,ʒ u n g i á t,ʒ u n g ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+abrevia,a,a b r e v i á,a b r e v i á t,a b r e v ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+vitrifia,a,v i t r i f i á,v i t r i f i á t,v i t r i f í t,at,it,m1_wickelfeatures_staged_420_seed1
+vivifia,a,v i v i f i á,v i v i f i á t,v i v i f í t,at,it,m1_wickelfeatures_staged_420_seed1
+preschimba,a,p r e s k i m b á,p r e s k i m b á t,p r e s k i m á t,at,at,m1_wickelfeatures_staged_420_seed1
+autodemasca,a,a u t o d e m a s k á,a u t o d e m a s k á t,a u t o d e m a s á t,at,at,m1_wickelfeatures_staged_420_seed1
+împrăștia,a,ɨ m p r ə ʃ t i á,ɨ m p r ə ʃ t i á t,ɨ m p r ə ʃ t ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+teleradiografia,a,t e l e r a d i o g r a f i á,t e l e r a d i o g r a f i á t,t e l e r a d i o g r a f á t,at,at,m1_wickelfeatures_staged_420_seed1
+schița,a,s k i ʦ á,s k i ʦ á t,s k i ʦ ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+înjunghia,a,ɨ n ʒ u n g i á,ɨ n ʒ u n g i á t,ɨ n ʒ u n g á t,at,at,m1_wickelfeatures_staged_420_seed1
+plastografia,a,p l a s t o g r a f i á,p l a s t o g r a f i á t,p l a s t o g r a f á t,at,at,m1_wickelfeatures_staged_420_seed1
+supratraversa,a,s u p r a t r a v e r s á,s u p r a t r a v e r s á t,s u p r a t r a v e r á t,at,at,m1_wickelfeatures_staged_420_seed1
+înfia,a,ɨ n f i á,ɨ n f i á t,ɨ n f í t,at,it,m1_wickelfeatures_staged_420_seed1
+surplomba,a,s u r p l o m b á,s u r p l o m b á t,s u r p l o m á t,at,at,m1_wickelfeatures_staged_420_seed1
+dăina,a,d ə j n á,d ə j n á t,d ə j á t,at,at,m1_wickelfeatures_staged_420_seed1
+intermedia,a,i n t e r m e d i á,i n t e r m e d i á t,i n t e r m e d ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+încujba,a,ɨ n k u ʒ b á,ɨ n k u ʒ b á t,ɨ n k u ʒ á t,at,at,m1_wickelfeatures_staged_420_seed1
+schimba,a,s k i m b á,s k i m b á t,s k i m á t,at,at,m1_wickelfeatures_staged_420_seed1
+îngăima,a,ɨ n g ə j m á,ɨ n g ə j m á t,ɨ n g ə j á t,at,at,m1_wickelfeatures_staged_420_seed1
+stenografia,a,s t e n o g r a f i á,s t e n o g r a f i á t,s t e n o g r a f á t,at,at,m1_wickelfeatures_staged_420_seed1
+expune,e,e k s p ú n e,e k s p ú s,e k s p ú n ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+indispune,e,i n d i s p ú n e,i n d i s p ú s,i n d i s p ú n í t,s,it,m1_wickelfeatures_staged_420_seed1
+divide,e,d i v í d e,d i v i d ú t,d i v í d í t,ut,it,m1_wickelfeatures_staged_420_seed1
+face,e,f á ʧ e,f ə k ú t,f á ʧ ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+dezbate,e,d e z b á t e,d e z b ə t ú t,d e z b á t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á ʃ t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r é ʃ t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+râde,e,r ɨ́ d e,r ɨ́ s,r ɨ́ d ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+paște,e,p á ʃ t e,p ə s k ú t,p á ʃ t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+antepune,e,a n t e p ú n e,a n t e p ú s,a n t e p ú n í t,s,it,m1_wickelfeatures_staged_420_seed1
+contrage,e,k o n t r á ʤ e,k o n t r á s,k o n t r á ʤ á t,s,at,m1_wickelfeatures_staged_420_seed1
+extinde,e,e k s t í n d e,e k s t í n s,e k s t í n d í t,s,it,m1_wickelfeatures_staged_420_seed1
+prepune,e,p r e p ú n e,p r e p ú s,p r e p ú n ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+distruge,e,d i s t r ú ʤ e,d i s t r ú s,d i s t r ú ʤ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+răspunde,e,r ə s p ú n d e,r ə s p ú n s,r ə s p ú n d í t,s,it,m1_wickelfeatures_staged_420_seed1
+teletransmite,e,t e l e t r a n s m í t e,t e l e t r a n s m í s,t e l e t r a n s m í t í t,s,it,m1_wickelfeatures_staged_420_seed1
+preface,e,p r e f á ʧ e,p r e f ə k ú t,p r e f á ʧ í t,ut,it,m1_wickelfeatures_staged_420_seed1
+introduce,e,i n t r o d ú ʧ e,i n t r o d ú s,i n t r o d ú ʧ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+cuprinde,e,k u p r í n d e,k u p r í n s,k u p r í n d ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+premerge,e,p r e m é r ʤ e,p r e m é r s,p r e m é r í t,s,it,m1_wickelfeatures_staged_420_seed1
+scoate,e,s k O á t e,s k ó s,s k O á t ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+alege,e,a l é ʤ e,a l é s,a l é ʤ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+pătrunde,e,p ə t r ú n d e,p ə t r ú n s,p ə t r ú n d ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+erupe,e,e r ú p e,e r ú p t,e r ú p e t,t,t,m1_wickelfeatures_staged_420_seed1
+suprapune,e,s u p r a p ú n e,s u p r a p ú s,s u p r a p ú n ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+zice,e,z í ʧ e,z í s,z í ʧ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+produce,e,p r o d ú ʧ e,p r o d ú s,p r o d ú ʧ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+distinge,e,d i s t í n ʤ e,d i s t í n s,d i s t í n ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+transpune,e,t r a n s p ú n e,t r a n s p ú s,t r a n s p ú n ɨ́ t,s,ât,m1_wickelfeatures_staged_420_seed1
+fute,e,f ú t e,f u t ú t,f ú t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+extrage,e,e k s t r á ʤ e,e k s t r á s,e k s t r á ʤ á t,s,at,m1_wickelfeatures_staged_420_seed1
+emerge,e,e m é r ʤ e,e m é r s,e m é r í t,s,it,m1_wickelfeatures_staged_420_seed1
+sumete,e,s u m é t e,s u m é s,s u m é t ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+curge,e,k ú r ʤ e,k ú r s,k ú r ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+geme,e,ʤ é m e,ʤ e m ú t,ʤ é m ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+ajunge,e,a ʒ ú n ʤ e,a ʒ ú n s,a ʒ ú n ʤ ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+linge,e,l í n ʤ e,l í n s,l í n ú t,s,ut,m1_wickelfeatures_staged_420_seed1
+combate,e,k o m b á t e,k o m b ə t ú t,k o m b á t ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+refierbe,e,r e f j é r b e,r e f j é r t,r e f j é r b ú t,t,ut,m1_wickelfeatures_staged_420_seed1
+răstoarce,e,r ə s t O á r ʧ e,r ə s t ó r s,r ə s t O á r á t,s,at,m1_wickelfeatures_staged_420_seed1
+concede,e,k o n ʧ é d e,k o n ʧ e d ú t,k o n ʧ é d ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+întrevedea,ea,ɨ n t r e v e d E á,ɨ n t r e v ə z ú t,ɨ n t r e v e d ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+întortochea,ea,ɨ n t o r t o k j á,ɨ n t o r t o k j á t,ɨ n t o r t o k ɨ́ t,at,ât,m1_wickelfeatures_staged_420_seed1
+cădea,ea,k ə d E á,k ə z ú t,k ə d ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+scădea,ea,s k ə d E á,s k ə z ú t,s k ə d ú t,ut,ut,m1_wickelfeatures_staged_420_seed1
+străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d ɨ́ t,ut,ât,m1_wickelfeatures_staged_420_seed1
+sfârcâi,i,s f ɨ r k ɨ í,s f ɨ r k ɨ í t,s f ɨ r k í t,it,it,m1_wickelfeatures_staged_420_seed1
+sfănțui,i,s f ə n ʦ u í,s f ə n ʦ u í t,s f ə n ʦ í t,it,it,m1_wickelfeatures_staged_420_seed1
+pâcâi,i,p ɨ k ɨ í,p ɨ k ɨ í t,p ɨ k ɨ́ t,it,ât,m1_wickelfeatures_staged_420_seed1
+chiui,i,k i u í,k i u í t,k i í t,it,it,m1_wickelfeatures_staged_420_seed1
+șâșâi,i,ʃ ɨ ʃ ɨ í,ʃ ɨ ʃ ɨ í t,ʃ ɨ ʃ í t,it,it,m1_wickelfeatures_staged_420_seed1
+zbârnâi,i,z b ɨ r n ɨ í,z b ɨ r n ɨ í t,z b ɨ r n í t,it,it,m1_wickelfeatures_staged_420_seed1
+hătcăi,i,h ə t k ə í,h ə t k ə í t,h ə t k í t,it,it,m1_wickelfeatures_staged_420_seed1
+pustii,i,p u s t i í,p u s t i í t,p u s t í t,it,it,m1_wickelfeatures_staged_420_seed1
+catadicsi,i,k a t a d i k s í,k a t a d i k s í t,k a t a d i k s á t,it,at,m1_wickelfeatures_staged_420_seed1
+tălăzui,i,t ə l ə z u í,t ə l ə z u í t,t ə l ə z í t,it,it,m1_wickelfeatures_staged_420_seed1
+tăui,i,t ə u í,t ə u í t,t ə í t,it,it,m1_wickelfeatures_staged_420_seed1
+șișăi,i,ʃ i ʃ ə í,ʃ i ʃ ə í t,ʃ i ʃ í t,it,it,m1_wickelfeatures_staged_420_seed1
+năimi,i,n ə j m í,n ə j m í t,n ə j í t,it,it,m1_wickelfeatures_staged_420_seed1
+pâlpâi,i,p ɨ l p ɨ í,p ɨ l p ɨ í t,p ɨ l p í t,it,it,m1_wickelfeatures_staged_420_seed1
+flăcăi,i,f l ə k ə í,f l ə k ə í t,f l ə k í t,it,it,m1_wickelfeatures_staged_420_seed1
+molfăi,i,m o l f ə í,m o l f ə í t,m o l f í t,it,it,m1_wickelfeatures_staged_420_seed1
+zumbăi,i,z u m b ə í,z u m b ə í t,z u m b í t,it,it,m1_wickelfeatures_staged_420_seed1
+grămădi,i,g r ə m ə d í,g r ə m ə d í t,g r ə m ə d ɨ́ t,it,ât,m1_wickelfeatures_staged_420_seed1
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m1_wickelfeatures_staged_420_seed1
+orăcăi,i,o r ə k ə í,o r ə k ə í t,o r ə k í t,it,it,m1_wickelfeatures_staged_420_seed1
+șovâlcăi,i,ʃ o v ɨ l k ə í,ʃ o v ɨ l k ə í t,ʃ o v ɨ l k í t,it,it,m1_wickelfeatures_staged_420_seed1
+orbecăi,i,o r b e k ə í,o r b e k ə í t,o r b e k í t,it,it,m1_wickelfeatures_staged_420_seed1
+lipsi,i,l i p s í,l i p s í t,l i p s á t,it,at,m1_wickelfeatures_staged_420_seed1
+smălțui,i,s m ə l ʦ u í,s m ə l ʦ u í t,s m ə l ʦ í t,it,it,m1_wickelfeatures_staged_420_seed1
+scrombăi,i,s k r o m b ə í,s k r o m b ə í t,s k r o m b í t,it,it,m1_wickelfeatures_staged_420_seed1
+țiui,i,ʦ i u í,ʦ i u í t,ʦ i í t,it,it,m1_wickelfeatures_staged_420_seed1
+zapcii,i,z a p ʧ i í,z a p ʧ i í t,z a p ʧ í t,it,it,m1_wickelfeatures_staged_420_seed1
+gâfâi,i,g ɨ f ɨ í,g ɨ f ɨ í t,g ɨ f í t,it,it,m1_wickelfeatures_staged_420_seed1
+zgâmboi,i,z g ɨ m b o í,z g ɨ m b o í t,z g ɨ m b í t,it,it,m1_wickelfeatures_staged_420_seed1
+mohorî,î,m o h o r ɨ́,m o h o r ɨ́ t,m o h o r á t,ât,at,m1_wickelfeatures_staged_420_seed1
+expune,e,e k s p ú n e,e k s p ú s,e k s p ú n ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+indispune,e,i n d i s p ú n e,i n d i s p ú s,i n d i s p ú n í t,s,it,m1_wickelfeatures_staged_all_seed1
+divide,e,d i v í d e,d i v i d ú t,d i v í d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+face,e,f á ʧ e,f ə k ú t,f á ʧ ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+dezbate,e,d e z b á t e,d e z b ə t ú t,d e z b á t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á ʃ t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r é ʃ t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+râde,e,r ɨ́ d e,r ɨ́ s,r ɨ́ d ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+paște,e,p á ʃ t e,p ə s k ú t,p á ʃ t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+antepune,e,a n t e p ú n e,a n t e p ú s,a n t e p ú n ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+contrage,e,k o n t r á ʤ e,k o n t r á s,k o n t r á ʤ í t,s,it,m1_wickelfeatures_staged_all_seed1
+extinde,e,e k s t í n d e,e k s t í n s,e k s t í n d ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+prepune,e,p r e p ú n e,p r e p ú s,p r e p ú n ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+distruge,e,d i s t r ú ʤ e,d i s t r ú s,d i s t r ú ʤ í t,s,it,m1_wickelfeatures_staged_all_seed1
+răspunde,e,r ə s p ú n d e,r ə s p ú n s,r ə s p ú n d ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+teletransmite,e,t e l e t r a n s m í t e,t e l e t r a n s m í s,t e l e t r a n s m í t í t,s,it,m1_wickelfeatures_staged_all_seed1
+preface,e,p r e f á ʧ e,p r e f ə k ú t,p r e f á ʧ ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+introduce,e,i n t r o d ú ʧ e,i n t r o d ú s,i n t r o d ú ʧ ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+cuprinde,e,k u p r í n d e,k u p r í n s,k u p r í n d í t,s,it,m1_wickelfeatures_staged_all_seed1
+premerge,e,p r e m é r ʤ e,p r e m é r s,p r e m é r í t,s,it,m1_wickelfeatures_staged_all_seed1
+scoate,e,s k O á t e,s k ó s,s k O á t ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+alege,e,a l é ʤ e,a l é s,a l é ʤ í t,s,it,m1_wickelfeatures_staged_all_seed1
+pătrunde,e,p ə t r ú n d e,p ə t r ú n s,p ə t r ú n d ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+erupe,e,e r ú p e,e r ú p t,e r ú p e t,t,t,m1_wickelfeatures_staged_all_seed1
+suprapune,e,s u p r a p ú n e,s u p r a p ú s,s u p r a p ú n ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+zice,e,z í ʧ e,z í s,z í ʧ í t,s,it,m1_wickelfeatures_staged_all_seed1
+întreține,e,ɨ n t r e ʦ í n e,ɨ n t r e ʦ i n ú t,ɨ n t r e ʦ í n ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+produce,e,p r o d ú ʧ e,p r o d ú s,p r o d ú ʧ ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+distinge,e,d i s t í n ʤ e,d i s t í n s,d i s t í n í t,s,it,m1_wickelfeatures_staged_all_seed1
+transpune,e,t r a n s p ú n e,t r a n s p ú s,t r a n s p ú n ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+fute,e,f ú t e,f u t ú t,f ú t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+extrage,e,e k s t r á ʤ e,e k s t r á s,e k s t r á ʤ á t,s,at,m1_wickelfeatures_staged_all_seed1
+emerge,e,e m é r ʤ e,e m é r s,e m é r í t,s,it,m1_wickelfeatures_staged_all_seed1
+sumete,e,s u m é t e,s u m é s,s u m é t ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+curge,e,k ú r ʤ e,k ú r s,k ú r ʤ e t,s,t,m1_wickelfeatures_staged_all_seed1
+geme,e,ʤ é m e,ʤ e m ú t,ʤ é m ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+ajunge,e,a ʒ ú n ʤ e,a ʒ ú n s,a ʒ ú n ʤ ú t,s,ut,m1_wickelfeatures_staged_all_seed1
+linge,e,l í n ʤ e,l í n s,l í n ʤ e t,s,t,m1_wickelfeatures_staged_all_seed1
+combate,e,k o m b á t e,k o m b ə t ú t,k o m b á t ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+refierbe,e,r e f j é r b e,r e f j é r t,r e f j é r b ú t,t,ut,m1_wickelfeatures_staged_all_seed1
+răstoarce,e,r ə s t O á r ʧ e,r ə s t ó r s,r ə s t O á r ɨ́ t,s,ât,m1_wickelfeatures_staged_all_seed1
+concede,e,k o n ʧ é d e,k o n ʧ e d ú t,k o n ʧ é d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+întrevedea,ea,ɨ n t r e v e d E á,ɨ n t r e v ə z ú t,ɨ n t r e v e d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+cădea,ea,k ə d E á,k ə z ú t,k ə d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+scădea,ea,s k ə d E á,s k ə z ú t,s k ə d ú t,ut,ut,m1_wickelfeatures_staged_all_seed1
+străvedea,ea,s t r ə v e d E á,s t r ə v ə z ú t,s t r ə v e d ɨ́ t,ut,ât,m1_wickelfeatures_staged_all_seed1
+ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m1_wickelfeatures_staged_all_seed1
+daghereotipa,a,d a g e r e o t i p á,d a g e r e o t i p á t,d e a g r e o t i p á t,at,at,m2_bilstm_attn_seed0
+deliteraturiza,a,d e l i t e r a t u r i z á,d e l i t e r a t u r i z á t,d e l e t i r a t u r i z á t,at,at,m2_bilstm_attn_seed0
+inaugura,a,i n a w g u r á,i n a w g u r á t,i n a g u r á t,at,at,m2_bilstm_attn_seed0
+diferenția,a,d i f e r e n ʦ i á,d i f e r e n ʦ i á t,d e f i r e n ʦ i á t,at,at,m2_bilstm_attn_seed0
+înșeua,a,ɨ n ʃ e w á,ɨ n ʃ e w á t,ɨ n ʃ e á t,at,at,m2_bilstm_attn_seed0
+cocteiliza,a,k o k t e j l i z á,k o k t e j l i z á t,k o k t e l i z á t,at,at,m2_bilstm_attn_seed0
+necesita,a,n e ʧ e s i t á,n e ʧ e s i t á t,n e ʧ e s t i á t,at,at,m2_bilstm_attn_seed0
+descuama,a,d e s k w a m á,d e s k w a m á t,d e s k g a m á t,at,at,m2_bilstm_attn_seed0
+scălâmbăia,a,s k ə l ɨ m b ə j á,s k ə l ɨ m b ə j á t,s k ə l m ɨ b ə j á t,at,at,m2_bilstm_attn_seed0
+pseudoprefixa,a,p s e u d o p r e f i k s á,p s e u d o p r e f i k s á t,p e s u d o p r e f i k s á t,at,at,m2_bilstm_attn_seed0
+divide,e,d i v í d e,d i v i d ú t,d i v ɨ d í t,ut,it,m2_bilstm_attn_seed0
+paște,e,p á ʃ t e,p ə s k ú t,p ə k ú t,ut,ut,m2_bilstm_attn_seed0
+extinde,e,e k s t í n d e,e k s t í n s,e k s t i n d ú t,s,ut,m2_bilstm_attn_seed0
+scoate,e,s k O á t e,s k ó s,s k ó p t,s,t,m2_bilstm_attn_seed0
+fute,e,f ú t e,f u t ú t,f ú t,ut,ut,m2_bilstm_attn_seed0
+sumete,e,s u m é t e,s u m é s,s u m e s t ú t,s,ut,m2_bilstm_attn_seed0
+pedepsi,i,p e d e p s í,p e d e p s í t,p e d e s p í t,it,it,m2_bilstm_attn_seed0
 ști,i,ʃ t í,ʃ t i ú t,ʃ t í t,ut,it,m2_bilstm_attn_seed0
-zădărnici,i,z ə d ə r n i ʧ í,z ə d ə r n i ʧ í t,z ə d ə r n í t,it,it,m2_bilstm_attn_seed0
-slugărnici,i,s l u g ə r n i ʧ í,s l u g ə r n i ʧ í t,s u l g ə r n i ʧ í t,it,it,m2_bilstm_attn_seed0
-bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t ə z ə r í t,it,it,m2_bilstm_attn_seed0
+înrâuri,i,ɨ n r ɨ u r í,ɨ n r ɨ u r í t,ɨ n r u ɨ r í t,it,it,m2_bilstm_attn_seed0
+bleotocări,i,b l E o t o k ə r í,b l E o t o k ə r í t,b l o t E o k ə r í t,it,it,m2_bilstm_attn_seed0
+zgâmboi,i,z g ɨ m b o í,z g ɨ m b o í t,g z ɨ m b o í t,it,it,m2_bilstm_attn_seed0
 divide,e,d i v í d e,d i v i d ú t,d i v í s,ut,s,m3_transformer_gradual_seed1
 renaște,e,r e n á ʃ t e,r e n ə s k ú t,r e n á s,ut,s,m3_transformer_gradual_seed1
 descrește,e,d e s k r é ʃ t e,d e s k r e s k ú t,d e s k r e s t ú t,ut,ut,m3_transformer_gradual_seed1
