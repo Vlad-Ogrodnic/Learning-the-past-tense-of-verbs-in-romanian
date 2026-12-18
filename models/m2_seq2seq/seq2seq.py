@@ -1,3 +1,21 @@
+"""
+M2: a 2-layer BiLSTM encoder, a 2-layer LSTM decoder and Bahdanau attention.
+
+Run from the repo root:
+    python models/m2_seq2seq/seq2seq.py --schedule normal
+    python models/m2_seq2seq/seq2seq.py --schedule gradual
+
+--schedule normal:  every epoch uses all training verbs.
+--schedule gradual: the vocabulary grows like a child's: the 400 most frequent verbs first,
+                    then more and more verbs (by frequency), reaching all verbs by halfway.
+
+Writes:
+    predictions/m2_bilstm_attn_<schedule>_seed<seed>.csv
+    results/m2_bilstm_attn_<schedule>_seed<seed>_epochs.csv  one row per epoch
+"""
+
+import argparse
+import copy
 import csv
 import os
 import random
@@ -10,6 +28,14 @@ from torch import optim
 from torch.utils.data import DataLoader, TensorDataset
 from tqdm import tqdm
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--schedule", choices=["normal", "gradual"], default="normal")
+parser.add_argument("--epochs", type=int, default=20)
+parser.add_argument("--seed", type=int, default=0)
+args = parser.parse_args()
+if args.epochs < 1:
+    parser.error("--epochs must be at least 1")
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -17,16 +43,16 @@ REPO_DIR = os.path.dirname(os.path.dirname(PROJECT_DIR))
 TRAIN_PATH = os.path.join(REPO_DIR, "dataset", "splits", "train.csv")
 TEST_PATH = os.path.join(REPO_DIR, "dataset", "splits", "test.csv")
 
-SEED = 0
+SEED = args.seed
 embedding_size = 300
 hidden_size = 100
 num_layers = 2
 encoder_dropout = 0.3
 batch_size = 20
 learning_rate = 1.0 
-n_epochs = 20
+n_epochs = args.epochs
 eval_every = 5
-NAME = "m2_bilstm_attn_seed%d" % SEED
+NAME = "m2_bilstm_attn_%s_seed%d" % (args.schedule, SEED)
 
 random.seed(SEED)
 np.random.seed(SEED)
@@ -49,11 +75,13 @@ class Lang:
                 self.index2word[self.n_words] = word
                 self.n_words += 1
 
-def readPairs(path):
-    pairs = []
+def readPairs(path, sort_by_frequency=False):
+    rows = []
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         required_columns = {"phon_lexeme", "phon_form"}
+        if sort_by_frequency:
+            required_columns.add("frequency")
         missing_columns = required_columns.difference(reader.fieldnames or [])
         if missing_columns:
             raise ValueError(
@@ -63,23 +91,29 @@ def readPairs(path):
         for row in reader:
             src, tgt = row.get("phon_lexeme"), row.get("phon_form")
             if src and src.strip() and tgt and tgt.strip():
-                pairs.append((src, tgt))
-    return pairs
+                rows.append(row)
+    if sort_by_frequency:
+        rows.sort(key=lambda row: int(row["frequency"]), reverse=True)
+    return [(row["phon_lexeme"], row["phon_form"]) for row in rows]
 
 
 def prepareData():
     pairs = readPairs(TRAIN_PATH)
+    frequency_order = readPairs(TRAIN_PATH, sort_by_frequency=True)
     test_pairs = readPairs(TEST_PATH)
     if not pairs or not test_pairs:
         raise ValueError("Training and test splits must both contain usable pairs")
 
-    # All training verbs are used for training, as for the other models (no dev set).
+    # 90% train / 10% dev 
     random.Random(SEED).shuffle(pairs)
-    train_pairs = pairs
+    cut = int(0.9 * len(pairs))
+    train_pairs, dev_pairs = pairs[:cut], pairs[cut:]
+    frequency_rank = {pair: rank for rank, pair in enumerate(frequency_order)}
+    train_pairs.sort(key=lambda pair: frequency_rank[pair])
 
     input_lang, output_lang = Lang("source"), Lang("target")
 
-    for src, _ in train_pairs + test_pairs:
+    for src, _ in train_pairs + dev_pairs + test_pairs:
         input_lang.addSentence(src)
         output_lang.addSentence(src)  
 
@@ -87,16 +121,16 @@ def prepareData():
         output_lang.addSentence(tgt)
 
     print("symbols: source %d, target %d" % (input_lang.n_words, output_lang.n_words))
-    print("train/test:", len(train_pairs), len(test_pairs))
+    print("train/dev/test:", len(train_pairs), len(dev_pairs), len(test_pairs))
+    
+    return input_lang, output_lang, train_pairs, dev_pairs, test_pairs
 
-    return input_lang, output_lang, train_pairs, test_pairs
 
+input_lang, output_lang, train_pairs, dev_pairs, test_pairs = prepareData()
 
-input_lang, output_lang, train_pairs, test_pairs = prepareData()
-
-# Room for the EOS symbol
+# Room for the EOS symbol 
 MAX_LENGTH = max(
-    max(len(src.split()) + 2 for src, _ in train_pairs + test_pairs),
+    max(len(src.split()) + 2 for src, _ in train_pairs + dev_pairs + test_pairs),
     max(len(tgt.split()) + 1 for _, tgt in train_pairs),
 )
 print("MAX_LENGTH", MAX_LENGTH)
@@ -252,16 +286,28 @@ def accuracy(encoder, decoder, dataloader):
     return correct / n
 
 
-def train(train_dataloader, encoder, decoder):
+def train(train_pairs, dev_dataloader, encoder, decoder):
     enc_opt = optim.Adadelta(encoder.parameters(), lr=learning_rate)
     dec_opt = optim.Adadelta(decoder.parameters(), lr=learning_rate)
-    criterion = nn.NLLLoss(ignore_index=0)
-    loss_total = 0
+    criterion = nn.NLLLoss(ignore_index=0)  
+    best_acc, best_state, best_epoch, loss_total = -1, None, None, 0
+    epoch_log = []
 
     for epoch in tqdm(range(1, n_epochs + 1)):
         encoder.train()
         decoder.train()
         epoch_loss = 0
+
+        if args.schedule == "gradual":
+            warmup_epochs = max(1, n_epochs // 2)
+            n_seen = min(
+                len(train_pairs),
+                400 + (len(train_pairs) - 400) * (epoch - 1) // warmup_epochs,
+            )
+            epoch_pairs = train_pairs[:n_seen]
+        else:
+            epoch_pairs = train_pairs
+        train_dataloader = get_dataloader(epoch_pairs, shuffle=True)
 
         for input_tensor, target_tensor in train_dataloader:
             enc_opt.zero_grad()
@@ -273,11 +319,42 @@ def train(train_dataloader, encoder, decoder):
             dec_opt.step()
             epoch_loss += loss.item()
 
-        loss_total += epoch_loss / len(train_dataloader)
+        mean_epoch_loss = epoch_loss / len(train_dataloader)
+        loss_total += mean_epoch_loss
+        dev_acc = ""
 
         if epoch % eval_every == 0:
-            print("Epoch %d: train loss %.4f" % (epoch, loss_total / eval_every))
+            dev_acc = accuracy(encoder, decoder, dev_dataloader)
+            print("Epoch %d: train loss %.4f, dev exact-match accuracy %.4f"
+                  % (epoch, loss_total / eval_every, dev_acc))
             loss_total = 0
+            if dev_acc > best_acc:  # keep the best model on the dev set
+                best_acc = dev_acc
+                best_state = (copy.deepcopy(encoder.state_dict()), copy.deepcopy(decoder.state_dict()))
+                best_epoch = epoch
+
+        epoch_log.append({
+            "epoch": epoch,
+            "verbs_seen": len(epoch_pairs),
+            "loss": round(mean_epoch_loss, 4),
+            "dev_accuracy": round(dev_acc, 4) if dev_acc != "" else "",
+            "test_accuracy": "",
+        })
+
+    if best_state is not None:
+        encoder.load_state_dict(best_state[0])
+        decoder.load_state_dict(best_state[1])
+        print("restored best dev model (dev acc %.4f)" % best_acc)
+    return epoch_log, best_epoch or n_epochs
+
+
+def saveEpochLog(epoch_log, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fields = ["epoch", "verbs_seen", "loss", "dev_accuracy", "test_accuracy"]
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(epoch_log)
 
 
 def savePredictions(encoder, decoder, dataloader, pairs, path):
@@ -294,7 +371,7 @@ def savePredictions(encoder, decoder, dataloader, pairs, path):
         for (src, _), pred in zip(pairs, predictions):
             writer.writerow([src, " ".join(output_lang.index2word[i] for i in pred)])
 
-train_dataloader = get_dataloader(train_pairs, shuffle=True)
+dev_dataloader = get_dataloader(dev_pairs, shuffle=False, allow_unknown_targets=True)
 test_dataloader = get_dataloader(test_pairs, shuffle=False, allow_unknown_targets=True)
 
 encoder = EncoderRNN(input_lang.n_words, embedding_size, hidden_size, num_layers, encoder_dropout).to(device)
@@ -304,9 +381,16 @@ print(NAME, "| parameters:",
       sum(p.numel() for p in encoder.parameters()) + sum(p.numel() for p in decoder.parameters()),
       "| device:", device)
 
-train(train_dataloader, encoder, decoder)
+epoch_log, best_epoch = train(train_pairs, dev_dataloader, encoder, decoder)
 
-print("TEST: exact-match accuracy %.4f" % accuracy(encoder, decoder, test_dataloader))
+test_acc = accuracy(encoder, decoder, test_dataloader)
+print("TEST: exact-match accuracy %.4f" % test_acc)
+if epoch_log and best_epoch <= len(epoch_log):
+    epoch_log[best_epoch - 1]["test_accuracy"] = round(test_acc, 4)
+epoch_log_path = os.path.join(REPO_DIR, "results", NAME + "_epochs.csv")
+saveEpochLog(epoch_log, epoch_log_path)
+print("Saved epoch log:", epoch_log_path)
+
 prediction_path = os.path.join(REPO_DIR, "predictions", NAME + ".csv")
 savePredictions(encoder, decoder, test_dataloader, test_pairs, prediction_path)
 print("Saved evaluation-ready predictions:", prediction_path)
