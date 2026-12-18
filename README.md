@@ -48,14 +48,14 @@ it's also on the repo
 both the infinitive and the participle are written phonetically (the spelled infinitive is kept in the `lexeme` column)
 
 ## the files
-* phon_lexeme-phon_form.csv: cleaned csv containg data of the form root:past_tense, both phonetically
-* VeLeRo_lexemes.csv: contains data of the form root:frequency
-* VeLeRo_forms.csv: includes all conjugations for the verbs and other things (not frequency)
-* all3cleans.py: run _this_ to generate the files from VeLeRo_forms.csv
+* [phon_lexeme-phon_form.csv](dataset/phon_lexeme-phon_form.csv): cleaned csv containg data of the form root:past_tense, both phonetically
+* [VeLeRo_lexemes.csv](dataset/VeLeRo_lexemes.csv): contains data of the form root:frequency
+* [VeLeRo_forms.csv](dataset/VeLeRo_forms.csv): includes all conjugations for the verbs and other things (not frequency)
+* [all3cleans.py](dataset/all3cleans.py): run _this_ to generate the files from VeLeRo_forms.csv
 
 
 # report
-Here is what i started to write on the report. Most of the text is still from the template but i added a "papers we read" section
+Here is the report:
 
 https://www.overleaf.com/project/6b231b805f850f8dffb5fffa/share#9ba362993039fa1d28434b4846b90000e4a8949532944ed6
 
