@@ -6,16 +6,18 @@ Run from the repo root:
     python models/m1_wickelfeatures/train.py --schedule normal
     python models/m1_wickelfeatures/train.py --schedule staged
 
---schedule normal: all 420 selected training verbs are used for every pass.
+--schedule normal: all selected training verbs are used for every pass.
 --schedule staged: first train for 10 passes on the 10 most frequent selected
-                   verbs, then 190 passes on the 420 selected verbs.
+                   verbs, then 190 passes on all selected verbs.
+--train-verbs N:   use the N most frequent training verbs (default 420, as in R&M;
+                   0 = all 6,179).
 
 The 10/420 split is an R&M-inspired simplification; regular/irregular labels
 are not used to select these sets in this implementation.
 
 Writes:
-    predictions/m1_wickelfeatures_<schedule>_seed<seed>.csv
-    results/m1_wickelfeatures_<schedule>_seed<seed>_epochs.csv
+    predictions/m1_wickelfeatures_<schedule>_<N or all>_seed<seed>.csv
+    results/m1_wickelfeatures_<schedule>_<N or all>_seed<seed>_epochs.csv
 """
 
 import csv
@@ -38,7 +40,13 @@ parser.add_argument(
 )
 parser.add_argument("--seed", type=int, default=1)
 parser.add_argument("--epochs", type=int, default=200)
+parser.add_argument("--train-verbs", type=int, default=420,
+                    help="how many of the most frequent training verbs to use (0 = all)")
+parser.add_argument("--log-every", type=int, default=1,
+                    help="write the epoch log every N epochs (logging is the slow part)")
 args = parser.parse_args()
+size = str(args.train_verbs) if args.train_verbs else "all"
+name = f"m1_wickelfeatures_{args.schedule}_{size}_seed{args.seed}"
 
 
 # Datele folosite pentru compararea tuturor modelelor.
@@ -69,7 +77,7 @@ for row in test_rows:
     test_pairs.append((inf, past))
 
 stage1 = train_pairs[:10]
-stage2 = train_pairs[:420]
+stage2 = train_pairs[:args.train_verbs] if args.train_verbs else train_pairs
 
 
 # Wickelfeatures vocabulary is built only from training data.
@@ -159,7 +167,6 @@ def make_log_row(epoch, phase, verbs_seen, loss, model):
 
 def write_epoch_log(log):
     os.makedirs("results", exist_ok=True)
-    name = f"m1_wickelfeatures_{args.schedule}_seed{args.seed}_epochs.csv"
     fields = [
         "epoch",
         "phase",
@@ -169,7 +176,7 @@ def write_epoch_log(log):
         "stage2_accuracy",
         "test_accuracy",
     ]
-    with open("results/" + name, "w", encoding="utf-8", newline="") as f:
+    with open("results/" + name + "_epochs.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(log)
@@ -188,7 +195,8 @@ def run_staged():
     for step in range(1, stage2_steps + 1):
         loss = train_model(model, optimizer, x_stage2, y_stage2, 1)
         epoch = stage1_steps + step
-        log.append(make_log_row(epoch, "stage2", len(stage2), loss, model))
+        if epoch % args.log_every == 0 or epoch == args.epochs:
+            log.append(make_log_row(epoch, "stage2", len(stage2), loss, model))
 
     write_epoch_log(log)
     return predict(model, test_pairs)
@@ -199,7 +207,8 @@ def run_without_stages():
     log = []
     for epoch in range(1, args.epochs + 1):
         loss = train_model(model, optimizer, x_stage2, y_stage2, 1)
-        log.append(make_log_row(epoch, "normal", len(stage2), loss, model))
+        if epoch % args.log_every == 0 or epoch == args.epochs:
+            log.append(make_log_row(epoch, "normal", len(stage2), loss, model))
     write_epoch_log(log)
     return predict(model, test_pairs)
 
@@ -218,9 +227,7 @@ def write_predictions(filename, predictions):
 
 if args.schedule == "staged":
     predictions = run_staged()
-    filename = f"m1_wickelfeatures_staged_seed{args.seed}.csv"
 else:
     predictions = run_without_stages()
-    filename = f"m1_wickelfeatures_normal_seed{args.seed}.csv"
 
-write_predictions(filename, predictions)
+write_predictions(name + ".csv", predictions)
