@@ -1,5 +1,44 @@
 # Learning-the-past-tense-of-verbs-in-romanian
 
+# How to reproduce the results
+
+Install the libraries once:
+
+```
+pip install -r requirements.txt
+```
+
+Then run these steps in order. Steps 1 and 2 are already done (their output is in the repo),
+so you can start at step 3.
+
+1. Build the dataset (inside `dataset/`): writes `phon_lexeme-phon_form.csv`.
+   ```
+   cd dataset
+   python all3cleans.py
+   ```
+2. Make the fixed train/test split (inside `dataset/`): writes `splits/train.csv` and `splits/test.csv`.
+   ```
+   python make_split.py
+   cd ..
+   ```
+3. Train the models (from the repo root). Each one writes its test predictions to `predictions/`.
+   ```
+   python models/m0_analogy/predict.py
+   python models/m1_wickelfeatures/train.py --train-verbs 420 --log-every 10
+   python models/m1_wickelfeatures/train.py --train-verbs 0 --log-every 10
+   python models/m1_wickelfeatures/train.py --schedule staged --train-verbs 420 --log-every 10
+   python models/m1_wickelfeatures/train.py --schedule staged --train-verbs 0 --log-every 10
+   python models/m3_transformer/train.py --schedule normal
+   python models/m3_transformer/train.py --schedule gradual
+   ```
+   M0 takes seconds; each M1 and M3 run takes about 10-20 minutes on a laptop CPU.
+4. Compare all models (from the repo root): writes `results/comparison.csv` and `results/errors.csv`.
+   ```
+   python evaluation/compare.py dataset/splits/test.csv predictions
+   ```
+
+See `evaluation/README.md` for what each metric means and the format a model's predictions must have.
+
 # dataset
 Here is a link for the dataset (with 7297 verbs): https://zenodo.org/records/21242751?preview_file=VeLeRo_forms.csv
 
